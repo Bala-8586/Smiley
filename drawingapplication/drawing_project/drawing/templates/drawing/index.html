@@ -1,0 +1,58 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Drawing Application</title>
+
+    <link rel="stylesheet" href="{% static 'drawing/style.css' %}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My Drawing Application</h1>
+        <p>Express Your Creativity!</p>
+
+        <div class="toolbar">
+
+            <label>Select Shape:</label>
+
+            <select id="shape">
+                <option value="line">Line</option>
+                <option value="circle">Circle</option>
+                <option value="rectangle">Rectangle</option>
+            </select>
+
+            <label>Color:</label>
+            <input type="color" id="color" value="#000000">
+
+            <label>Line Width:</label>
+            <input type="range" id="width" min="1" max="20" value="3">
+
+            <span id="widthValue">3</span>
+
+            <button id="erase">Erase</button>
+
+            <button id="clear">Clear Canvas</button>
+
+        </div>
+
+        <div class="canvas-container">
+
+            <canvas id="canvas" width="900" height="500">
+            </canvas>
+
+        </div>
+
+        <p class="note">
+            Select a shape, choose your color and start drawing!
+        </p>
+
+    </div>
+
+    <script src="{% static 'drawing/script.js' %}"></script>
+
+</body>
+</html>
